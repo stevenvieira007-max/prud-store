@@ -3,10 +3,20 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { CartItem, CheckoutFormData, SiteSettings } from '@/types'
-import { formatPrice } from '@/lib/settings'
 import { MessageCircle } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { useRouter } from 'next/navigation'
+
+function formatPrice(amount: number | null): string {
+  if (amount === null || amount === undefined) return 'Prix sur demande'
+  return new Intl.NumberFormat('fr-FR', {
+    style: 'currency',
+    currency: 'XOF',
+    minimumFractionDigits: 0,
+  }).format(amount)
+}
+
+
 
 function buildWhatsApp(template: string, number: string, items: CartItem[], total: number, customer: CheckoutFormData) {
   const itemsText = items.map(({ product, quantity }) =>
